@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -21,7 +23,21 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
-// Route Admin untuk pengujian role M1.10
+// Route Dashboard Admin untuk pengujian role M1
 Route::get('/admin', function () {
     return 'Selamat datang di halaman Admin!';
 })->middleware(['auth', 'role:admin'])->name('admin.dashboard');
+
+// Route Admin Kategori dan Produk M2
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
+
+    // Route Kategori
+    Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
+    Route::post('/categories', [CategoryController::class, 'store'])->name('categories.store');
+    Route::put('/categories/{category}', [CategoryController::class, 'update'])->name('categories.update');
+    Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
+
+    // Route Produk
+    Route::resource('products', AdminProductController::class)->except('show');
+
+});
