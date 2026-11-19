@@ -4,7 +4,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Admin\StockController;
+use App\Http\Controllers\Admin\ShippingServiceController;
 
+// Halaman Utama
 Route::get('/', function () {
     return view('welcome');
 })->name('shop.index');
@@ -28,7 +31,7 @@ Route::get('/admin', function () {
     return 'Selamat datang di halaman Admin!';
 })->middleware(['auth', 'role:admin'])->name('admin.dashboard');
 
-// Route Admin Kategori dan Produk M2
+// Route Admin Kategori, Produk, Stok, dan Ekspedisi
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
 
     // Route Kategori
@@ -39,5 +42,16 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
 
     // Route Produk
     Route::resource('products', AdminProductController::class)->except('show');
+
+    // Route Barang Masuk dan Histori Stok
+    Route::get('/stock', [StockController::class, 'index'])->name('stock.index');
+    Route::get('/stock/create', [StockController::class, 'create'])->name('stock.create');
+    Route::post('/stock', [StockController::class, 'store'])->name('stock.store');
+
+    // Route Layanan Ekspedisi
+    Route::get('/shipping', [ShippingServiceController::class, 'index'])->name('shipping.index');
+    Route::post('/shipping', [ShippingServiceController::class, 'store'])->name('shipping.store');
+    Route::put('/shipping/{shippingService}', [ShippingServiceController::class, 'update'])->name('shipping.update');
+    Route::delete('/shipping/{shippingService}', [ShippingServiceController::class, 'destroy'])->name('shipping.destroy');
 
 });
