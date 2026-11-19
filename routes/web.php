@@ -2,15 +2,18 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProductCatalogController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\StockController;
 use App\Http\Controllers\Admin\ShippingServiceController;
 
-// Halaman Utama
-Route::get('/', function () {
-    return view('welcome');
-})->name('shop.index');
+// Route Katalog Publik
+Route::get('/', [ProductCatalogController::class, 'index'])
+    ->name('shop.index');
+
+Route::get('/produk/{product:slug}', [ProductCatalogController::class, 'show'])
+    ->name('shop.show');
 
 // Route Login dan Register
 Route::middleware('guest')->group(function () {
