@@ -1,0 +1,31 @@
+$kind: http-request
+url: "{{base_url}}/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\r
+
+    \  \"email\": \"christianandreas1800@gmail.com\",\r
+
+    \  \"password\": \"Andre123\",\r
+
+    \  \"device_name\": \"Postman Customer\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "const json = pm.response.json();\r
+
+      \r
+
+      pm.collectionVariables.set(\r
+
+      \    'customer_token',\r
+
+      \    json.access_token\r
+
+      );"
+    language: text/javascript
+order: 2000
