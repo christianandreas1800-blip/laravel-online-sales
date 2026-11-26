@@ -1,0 +1,10 @@
+$kind: http-request
+url: " {{base_url}}/auth/me"
+method: GET
+headers:
+  Authorization: Bearer {{customer_token}}
+auth:
+  type: bearer
+  credentials:
+    token: 4|cPW7dJdFO4hrg8KZI7YmRPqBCgkexVntbzftVS1D242bcafd
+order: 3000
