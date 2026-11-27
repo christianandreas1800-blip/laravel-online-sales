@@ -1,0 +1,8 @@
+$kind: http-request
+url: https://laravel-online-sales-2awc9xgqf-andre-team5.vercel.app/api/v1/auth/me
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: 1|Bd34ZZ5ylBZwZhVzHDHFiizhBdfI4PwkvHha4luG837b8f47
+order: 10000

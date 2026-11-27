@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{base_url}}/checkout/"
+url: https://laravel-online-sales-2awc9xgqf-andre-team5.vercel.app/api/v1/checkout
 method: POST
 headers:
   Content-Type: application/json
@@ -8,13 +8,13 @@ body:
   type: json
   content: "{\r
 
-    \  \"recipient_name\": \"\",\r
+    \  \"recipient_name\": \"Udin Customer\",\r
 
     \  \"phone\": \"081234567890\",\r
 
-    \  \"address\": \"Jl. Praktikum No. 10, Purwokerto\",\r
+    \  \"address\": \"Purwokerto\",\r
 
-    \  \"shipping_service_id\": 3,\r
+    \  \"shipping_service_id\": 1,\r
 
     \  \"items\": [\r
 
@@ -22,7 +22,7 @@ body:
 
     \      \"product_id\": 1,\r
 
-    \      \"quantity\": 1\r
+    \      \"quantity\": 2\r
 
     \    }\r
 
