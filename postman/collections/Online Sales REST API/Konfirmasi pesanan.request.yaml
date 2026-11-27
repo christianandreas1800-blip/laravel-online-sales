@@ -1,8 +1,8 @@
 $kind: http-request
-url: "{{base_url}}/admin/orders/6/confirm"
+url: https://laravel-online-sales-2awc9xgqf-andre-team5.vercel.app/api/v1/admin/orders/1/confirm
 method: PATCH
 auth:
   type: bearer
   credentials:
-    token: 13|sknZTb7afBEfNkyxTw9RqFBU0zHd6LYrrkToxLUlce3a815c
+    token: 3|M8JNZCabavkGmNwU9Gweu57ZSjAC20EWtDPpYLiQ3c4d2d8b
 order: 6000
